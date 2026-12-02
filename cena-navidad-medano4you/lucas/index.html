@@ -378,14 +378,6 @@ footer::before{content:"";position:absolute;inset:0;z-index:1;background:linear-
             <label class="ck"><input type="radio" name="asis" value="si"><span class="bx"><svg><use href="#tick"/></svg></span>Asistiré con mucho gusto</label>
             <label class="ck"><input type="radio" name="asis" value="no"><span class="bx"><svg><use href="#tick"/></svg></span>No podré asistir</label>
           </fieldset>
-          <fieldset class="q hide" id="platos">
-            <legend class="k">Plato principal</legend>
-            <div class="plates">
-              <label class="ck"><input type="radio" name="plato" value="Lomo"><span class="bx"><svg><use href="#tick"/></svg></span><svg class="ic" viewBox="0 0 50 50"><path d="M8 27c0-9 9-15 19-15 9 0 15 5 15 12 0 9-9 15-19 15C14 39 8 34 8 27Z"/><path d="M17 30c4 3 11 3 16 0M19 24c3-2 8-2 11 0"/></svg>Lomo</label>
-              <label class="ck"><input type="radio" name="plato" value="Pato"><span class="bx"><svg><use href="#tick"/></svg></span><svg class="ic" viewBox="0 0 50 50"><path d="M33 12c4 0 7 3 7 6l6 2-6 3c-1 2-3 3-5 3"/><path d="M33 12c-5 0-8 3-8 7 0 3 2 5 4 7-3 5-9 8-16 7-3 0-6-1-8-3 1 7 7 12 16 12h13c5 0 9-4 9-10 0-4-2-7-5-9"/></svg>Pato</label>
-              <label class="ck"><input type="radio" name="plato" value="Vegetariano"><span class="bx"><svg><use href="#tick"/></svg></span><svg class="ic" viewBox="0 0 50 50"><path d="M25 44V20"/><path d="M25 26c-8 0-13-6-13-14 8 0 13 6 13 14Z"/><path d="M25 20c8 0 13-6 13-14-8 0-13 6-13 14Z"/></svg>Vegetariano</label>
-            </div>
-          </fieldset>
           <p class="err" id="err" role="alert"></p>
           <div class="sealw">
             <a class="seal" id="send" target="_blank" rel="noopener" role="button" tabindex="0" aria-label="Enviar la respuesta por WhatsApp"><img src="/img/lacre.webp" alt=""></a>
@@ -400,7 +392,6 @@ footer::before{content:"";position:absolute;inset:0;z-index:1;background:linear-
           <div class="sum">
             <p><span>Nombre</span><b id="s-n"></b></p>
             <p><span>Asistencia</span><b id="s-a"></b></p>
-            <p id="s-pr"><span>Plato</span><b id="s-p"></b></p>
           </div>
           <div class="tbtns"><a class="lbtn" id="again" target="_blank" rel="noopener">Abrir WhatsApp de nuevo</a><button class="lbtn" id="edit" type="button">Cambiar respuesta</button></div>
         </div>
@@ -423,7 +414,7 @@ footer::before{content:"";position:absolute;inset:0;z-index:1;background:linear-
   // Número de WhatsApp de Abril, con prefijo y sin "+" ni espacios (p. ej. 34600111222)
   const WA_NUM = "34638117669";
   // Enlace de cada empleado: dirección de la invitación + #clave (p. ej. …#ana-lopez)
-  const NAMES = { "lucas": "Lucas", "klaudia": "Klaudia", "sarah": "Sarah", "abril": "Abril", "graciela": "Graciela", "marcelo": "Marcelo", "marta": "Marta", "israel": "Israel", "isra": "Israel", "helena": "Helena", "carolina": "Carolina", "diego": "Diego", "oriana": "Oriana", "miguel": "Miguel", "cristo": "Cristo" };
+  const NAMES = { "lucas": "Lucas", "klaudia": "Klaudia", "sarah": "Sarah", "abril": "Abril", "graciela": "Graciela", "marcelo": "Marcelo", "marta": "Marta", "israel": "Israel", "isra": "Israel", "helena": "Helena", "carolina": "Carolina", "diego": "Diego", "oriana": "Oriana", "miguel": "Miguel", "cristo": "Cristo", "matias": "Matías", "santy": "Santy" };
   const EVENT = Date.UTC(2026, 11, 18, 20, 0, 0); // 18/12/2026 a las 20:00 en Canarias (UTC+0 en invierno)
 
   const $ = id => document.getElementById(id);
@@ -615,22 +606,20 @@ footer::before{content:"";position:absolute;inset:0;z-index:1;background:linear-
   timer = setInterval(tick, 1000);
 
   // ---------- respuesta ----------
-  const form = $("form"), thanks = $("thanks"), nombre = $("nombre"), platos = $("platos");
+  const form = $("form"), thanks = $("thanks"), nombre = $("nombre");
   const err = $("err"), send = $("send"), again = $("again");
   if (full) nombre.value = full;
   const val = () => {
-    const a = form.querySelector("input[name=asis]:checked"), p = form.querySelector("input[name=plato]:checked");
-    return { n: nombre.value.trim(), a: a ? a.value : "", p: p ? p.value : "" };
+    const a = form.querySelector("input[name=asis]:checked");
+    return { n: nombre.value.trim(), a: a ? a.value : "" };
   };
   const link = d => {
     const lines = ["Cena de Navidad Medano4you · 18/12", "Nombre: " + d.n, "Asistencia: " + (d.a === "si" ? "Sí, allí estaré" : "No podré ir")];
-    if (d.a === "si") lines.push("Plato: " + d.p);
     return "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(lines.join("\n"));
   };
-  const check = d => !d.n ? "Escribe tu nombre." : !d.a ? "Marca si vienes." : (d.a === "si" && !d.p) ? "Elige lomo, pato o vegetariano." : "";
+  const check = d => !d.n ? "Escribe tu nombre." : !d.a ? "Marca si vienes." : "";
   const refresh = () => {
     const d = val();
-    platos.classList.toggle("hide", d.a !== "si");
     if (check(d)) send.removeAttribute("href"); else send.href = link(d);
     if (err.textContent && !check(d)) err.textContent = "";
     if (lenis) lenis.resize();
@@ -644,8 +633,6 @@ footer::before{content:"";position:absolute;inset:0;z-index:1;background:linear-
     $("t-p").textContent = d.a === "si" ? "Te esperamos el viernes 18" : "Te echaremos de menos";
     $("s-n").textContent = d.n;
     $("s-a").textContent = d.a === "si" ? "Asistiré" : "No podré ir";
-    $("s-p").textContent = d.p;
-    $("s-pr").classList.toggle("hide", d.a !== "si");
     again.href = link(d);
     form.classList.add("hide");
     thanks.classList.remove("hide");
@@ -667,8 +654,6 @@ footer::before{content:"";position:absolute;inset:0;z-index:1;background:linear-
       nombre.value = d.n;
       const a = form.querySelector('input[name=asis][value="' + (d.a === "no" ? "no" : "si") + '"]');
       if (a) a.checked = true;
-      const p = [...form.querySelectorAll("input[name=plato]")].find(i => i.value === d.p);
-      if (p) p.checked = true;
       refresh();
       showThanks(val());
     }
