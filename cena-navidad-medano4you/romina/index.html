@@ -94,11 +94,13 @@ button{font:inherit;color:inherit}
 .ht{position:absolute;left:0;right:0;top:clamp(96px,15vh,170px);z-index:2;text-align:center;padding:0 16px;will-change:transform,opacity;color:#fbf5ea;text-shadow:0 2px 24px #0b10204d}
 .ht .name{font-size:clamp(88px,24vw,210px);font-style:italic;margin:8px 0 0}
 .ht .sub{font-size:clamp(26px,4.6vw,40px);font-style:italic;margin-top:4px}
-.hlogos{display:inline-flex;align-items:center;gap:clamp(12px,2vw,18px);margin-top:clamp(70px,21vh,190px);padding:clamp(12px,1.8vw,16px) clamp(18px,3vw,26px);border-radius:4px;background:#f7f3ea url(/img/paper.jpg) 0 0/300px;box-shadow:0 14px 34px -12px #0b102080,0 1px 2px #1f243322;text-shadow:none}
+.hlogos{position:relative;display:inline-flex;align-items:center;gap:clamp(14px,2.4vw,22px);margin-top:clamp(110px,31vh,250px);filter:drop-shadow(0 2px 12px #0b10208c)}
+.hlogos::before{content:"";position:absolute;inset:-50px -70px;z-index:-1;background:radial-gradient(closest-side,#141b3070,#141b3000);pointer-events:none}
 .hlogos img{display:block;width:auto}
-.hlogos img:first-child{height:clamp(44px,6.4vw,58px)}
-.hlogos img:last-child{height:clamp(40px,5.8vw,52px)}
-.hlogos span{font:italic 400 26px/1 "Cormorant Garamond",serif;color:var(--soft)}
+.hlogos img:first-child{height:clamp(58px,8vw,74px)}
+.hlogos img:last-child{height:clamp(52px,7.2vw,66px)}
+.hlogos span{font:italic 400 28px/1 "Cormorant Garamond",serif;color:#fbf5ea}
+@media (min-width:900px){.hlogos{margin-top:clamp(36px,7vh,80px)}}
 .cue{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:30;transform:translateX(-50%);border:0;padding:0;background:none;cursor:pointer;transition:opacity .45s ease,transform .45s ease}
 .cue.off{opacity:0;transform:translate(-50%,14px);pointer-events:none}
 .cue span{display:flex;align-items:center;gap:12px;height:50px;padding:0 24px 0 26px;border-radius:999px;background:#f8f4ea url(/img/paper.jpg) 0 0/300px;color:var(--ink);box-shadow:0 10px 28px -8px #0b102099,0 1px 3px #1f243333;font:600 13.5px Jost,system-ui,sans-serif;letter-spacing:.26em;text-transform:uppercase;animation:blink 1.3s ease-in-out infinite}
@@ -124,7 +126,7 @@ button{font:inherit;color:inherit}
 .pas{width:min(300px,78%);margin:22px 0 0 -8px}
 
 /* ---------- letter ---------- */
-.letter{max-width:760px;margin:0 auto;padding:clamp(70px,12vh,130px) max(6vw,22px) clamp(80px,12vh,140px)}
+.letter{position:relative;z-index:4;max-width:760px;margin:0 auto;padding:clamp(70px,12vh,130px) max(6vw,22px) clamp(80px,12vh,140px)}
 .letter .k{color:var(--soft);margin-bottom:26px}
 .lhead{display:flex;align-items:center;gap:clamp(14px,2.4vw,22px);margin:0 0 clamp(30px,5vh,44px)}
 .lhead img{display:block;width:auto}
@@ -280,9 +282,10 @@ footer::before{content:"";position:absolute;inset:0;z-index:1;background:linear-
       <div class="bg"><img src="/img/navidad.jpg" alt="Acuarela navideña de la bahía de El Médano al anochecer, con la Montaña Roja, una estrella y flores de Pascua"></div>
       <div class="stars" id="stars" aria-hidden="true"></div>
       <div class="ht" id="ht">
+        <div class="k" id="h-k">Te invitamos</div>
         <h1 class="b name" id="h-name">a cenar</h1>
         <div class="sub" id="h-sub">a la cena de Navidad</div>
-        <div class="hlogos"><img src="/img/logo_m4y.webp" alt="Medano4you"><span aria-hidden="true">×</span><img src="/img/logo_mhs.webp" alt="MHS · Médano Home Services"></div>
+        <div class="hlogos"><img src="/img/logo_m4y_w.webp" alt="Medano4you"><span aria-hidden="true">×</span><img src="/img/logo_mhs_w.webp" alt="MHS · Médano Home Services"></div>
       </div>
       <div class="sheet" id="sheet">
         <svg class="edge" id="edge" preserveAspectRatio="none" aria-hidden="true"></svg>
@@ -314,7 +317,6 @@ footer::before{content:"";position:absolute;inset:0;z-index:1;background:linear-
   </section>
 
   <section class="letter" id="letter">
-    <div class="lhead"><img src="/img/logo_m4y.webp" alt="Medano4you"><span aria-hidden="true">×</span><img src="/img/logo_mhs.webp" alt="MHS · Medano Home Services"></div>
     <div class="k">Una carta para ti</div>
     <p class="b dear" id="dear">Hola, equipo:</p>
     <p class="ink" id="ink"></p>
@@ -448,6 +450,7 @@ footer::before{content:"";position:absolute;inset:0;z-index:1;background:linear-
     document.title = "Invitación de " + first;
   } else {
     $("h-name").textContent = "Te invitamos";
+    $("h-k").hidden = true;
   }
   // nombres largos (Estefanía…): reduce la letra para que quepan en pantalla
   const fitName = () => {
@@ -457,6 +460,14 @@ footer::before{content:"";position:absolute;inset:0;z-index:1;background:linear-
     if (k > 1) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) / k * 0.96) + "px";
   };
   document.fonts.ready.then(fitName);
+  // la carta sube hasta cerca del final de la hoja, sin el hueco vacío
+  const pullLetter = () => {
+    const sin = document.querySelector(".sheet .sin"), L = $("letter");
+    const tail = innerHeight - (58 + sin.offsetTop + sin.offsetHeight);
+    L.style.marginTop = -Math.max(0, Math.round(tail - 24)) + "px";
+  };
+  pullLetter(); document.fonts.ready.then(pullLetter);
+  addEventListener("load", pullLetter); addEventListener("resize", pullLetter);
   addEventListener("resize", fitName);
 
   // ---------- estrellas ----------
