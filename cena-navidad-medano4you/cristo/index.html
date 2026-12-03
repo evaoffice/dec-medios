@@ -273,7 +273,6 @@ footer::before{content:"";position:absolute;inset:0;z-index:1;background:linear-
 </div>
 
 
-<button class="tag k off" id="tag" type="button">Responder</button>
 <button class="cue off" id="cue" type="button" aria-label="Bajar"><span>Desliza<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span></button>
 
 <main>
@@ -565,7 +564,7 @@ footer::before{content:"";position:absolute;inset:0;z-index:1;background:linear-
 
   // ---------- animaciones con el scroll ----------
   const scene = $("scene"), bgImg = document.querySelector(".stage .bg"), ht = $("ht"), cue = $("cue"), sheet = $("sheet"), pm = $("pm");
-  const letter = $("letter"), ticket = $("ticket"), pcw = $("pcw"), pc = $("pc"), foot = $("foot"), fimg = $("fimg"), tag = $("tag"), rsvp = $("rsvp");
+  const letter = $("letter"), ticket = $("ticket"), pcw = $("pcw"), pc = $("pc"), foot = $("foot"), fimg = $("fimg"), rsvp = $("rsvp");
   const view = el => { const r = el.getBoundingClientRect(); return clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1); };
   let flipped = false, manual = null;
   pcw.addEventListener("click", () => { pc.style.transition = "transform .9s cubic-bezier(.3,.7,.2,1)"; manual = !(manual === null ? flipped : manual); });
@@ -607,7 +606,6 @@ footer::before{content:"";position:absolute;inset:0;z-index:1;background:linear-
     // botón responder
     const rr = rsvp.getBoundingClientRect();
     const ready = document.body.classList.contains("ready");
-    tag.classList.toggle("off", !ready || (rr.top < vh * .8 && rr.bottom > 0));
     cue.classList.toggle("off", !ready || rr.top < vh * .85);
   };
 
@@ -616,7 +614,6 @@ footer::before{content:"";position:absolute;inset:0;z-index:1;background:linear-
   addEventListener("resize", drawEdge);
   if (reduce) { frame(); addEventListener("scroll", frame, { passive: true }); }
   else requestAnimationFrame(raf);
-  tag.addEventListener("click", () => scrollToEl(rsvp));
   cue.addEventListener("click", () => { if (lenis) lenis.scrollTo(scrollY + innerHeight * .85, { duration: 1.3 }); else scrollBy({ top: innerHeight * .85, behavior: "smooth" }); });
   const mo = new MutationObserver(() => { if (!document.body.classList.contains("locked") && !document.body.classList.contains("ready")) { mo.disconnect(); document.body.classList.add("ready"); } });
   mo.observe(document.body, { attributes: true, attributeFilter: ["class"] });
